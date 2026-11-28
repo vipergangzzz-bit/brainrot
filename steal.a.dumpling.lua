@@ -38,6 +38,8 @@ local Tabs = {
 
 local Options = Fluent.Options
 
+local LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/vipergangzzz-bit/brainrot/main/readable.lua?cb="..os.time()))()'
+
 local SERVER_POS = CFrame.new(-7, 7, 0)
 local IGNORED_TOOLS = { Trap = true, DumplingBat = true }
 local handledItems = {}
@@ -472,6 +474,19 @@ misc:CreateButton({
     end
 })
 
+misc:CreateButton({
+    Title = "Copy Loadstring",
+    Description = LOADSTRING,
+    Callback = function()
+        if setclipboard then
+            setclipboard(LOADSTRING)
+            notify("Loadstring", "copied")
+        else
+            notify("Loadstring", LOADSTRING, 6)
+        end
+    end
+})
+
 misc:CreateToggle("HideGameplayPaused", {
     Title = "Remove Gameplay Paused",
     Description = "hide popup",
@@ -490,15 +505,6 @@ task.spawn(function()
             safe(function()
                 GuiService:SetGameplayPausedNotificationEnabled(false)
             end)
-        end
-    end
-end)
-
-task.spawn(function()
-    while task.wait() do
-        if Fluent.Unloaded then break end
-        if Options.AutoFarm and Options.AutoFarm.Value then
-            task.wait(Options.FarmDelay and Options.FarmDelay.Value or 0)
         end
     end
 end)
