@@ -1,16 +1,12 @@
-local function boot(s)pcall(function()game:GetService("StarterGui"):SetCore("SendNotification",{Title="brainrot",Text=s,Duration=5})end)warn("brainrot:",s)end
-local ok,err=pcall(function()
 local E=(getgenv and getgenv())or _G;if E.BCP then pcall(E.BCP)end;E.BCP=nil
 local ID=106848769832476;local RIGHT=game.PlaceId==ID
 local F=loadstring(game:HttpGet("https://github.com/ActualMasterOogway/Fluent-Renewed/releases/latest/download/Fluent.luau"))()
 local SM=loadstring(game:HttpGet("https://raw.githubusercontent.com/ActualMasterOogway/Fluent-Renewed/master/Addons/SaveManager.luau"))()
 local IM=loadstring(game:HttpGet("https://raw.githubusercontent.com/ActualMasterOogway/Fluent-Renewed/master/Addons/InterfaceManager.luau"))()
-boot("libs ok")
 local P=game:GetService("Players");local LP=P.LocalPlayer;local RS=game:GetService("RunService");local GS=game:GetService("GuiService")
 local W=F:CreateWindow({Title="Brainrot police",Icon="house",SubTitle="crime",TabWidth=160,Size=UDim2.fromOffset(580,460),Acrylic=true,Theme="Dark",MinimizeKey=Enum.KeyCode.RightControl})
 local T={Main=W:CreateTab({Title="Main",Icon="house"}),Farm=W:CreateTab({Title="Farm",Icon="sprout"}),Zones=W:CreateTab({Title="Zones",Icon="map"}),Misc=W:CreateTab({Title="Misc",Icon="wrench"}),Settings=W:CreateTab({Title="Settings",Icon="settings"})}
 local O=F.Options
-boot("ui ok place="..tostring(game.PlaceId))
 T.Main:CreateSlider("WalkSpeed",{Title="WalkSpeed",Default=16,Min=16,Max=800,Rounding=0,Callback=function(v)local h=LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")if h then h.WalkSpeed=v end end})
 T.Main:CreateToggle("InstantSteal",{Title="Instant Steal",Description="ghost > delivered > snap",Default=false})
 local SP=CFrame.new(-7,7,0),IGN={Trap=true,DumplingBat=true},did={},known={},base={},cl
@@ -89,6 +85,3 @@ SM:SetLibrary(F)IM:SetLibrary(F)SM:IgnoreThemeSettings()SM:SetIgnoreIndexes({})I
 F:Notify({Title="Game Detector",Content=RIGHT and("supported: "..ID)or("unsupported: "..tostring(game.PlaceId)),Duration=5})
 F:Notify({Title="Example Hub",Content="loaded | RightCtrl",Duration=5})
 SM:LoadAutoloadConfig()
-boot("ready ID="..tostring(ID).." RIGHT="..tostring(RIGHT))
-end)
-if not ok then boot("ERR "..tostring(err))end
