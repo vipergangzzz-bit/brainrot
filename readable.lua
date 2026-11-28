@@ -38,8 +38,6 @@ local Tabs = {
 
 local Options = Fluent.Options
 
-local LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/vipergangzzz-bit/brainrot/main/readable.lua?cb="..os.time()))()'
-
 local SERVER_POS = CFrame.new(-7, 7, 0)
 local IGNORED_TOOLS = { Trap = true, DumplingBat = true }
 local handledItems = {}
@@ -471,19 +469,6 @@ misc:CreateButton({
     Title = "Infinite Yield",
     Callback = function()
         runScript("Infinite Yield", "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source")
-    end
-})
-
-misc:CreateButton({
-    Title = "Copy Loadstring",
-    Description = LOADSTRING,
-    Callback = function()
-        if setclipboard then
-            setclipboard(LOADSTRING)
-            notify("Loadstring", "copied")
-        else
-            notify("Loadstring", LOADSTRING, 6)
-        end
     end
 })
 
