@@ -30,7 +30,6 @@ local Window = Fluent:CreateWindow({
 
 local Tabs = {
     Main = Window:CreateTab({ Title = "Main", Icon = "house" }),
-    Farm = Window:CreateTab({ Title = "Farm", Icon = "sprout" }),
     Zones = Window:CreateTab({ Title = "Zones", Icon = "map" }),
     Misc = Window:CreateTab({ Title = "Misc", Icon = "wrench" }),
     Settings = Window:CreateTab({ Title = "Settings", Icon = "settings" })
